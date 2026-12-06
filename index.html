@@ -51,7 +51,7 @@
     nav ul {
       display: flex;
       list-style: none;
-      gap: 22px;
+      gap: 20px;
       align-items: center;
     }
     nav a {
@@ -321,7 +321,7 @@
     }
 
     /* ===================================================
-       3. PRESENTATION (PPT 1 & 2 통합) 반투명 글래스 와이드 뷰어
+       3. PRESENTATION (PPT 1 & 2 통합) 반투명 글래스 모달
        =================================================== */
     .ppt-modal {
       position: fixed;
@@ -344,6 +344,74 @@
       opacity: 1;
       visibility: visible;
     }
+
+    /* [신규] 프레젠테이션 2 초반 15초 인트로 영상 오버레이 */
+    .ppt-intro-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #060709;
+      z-index: 10005;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+      animation: fadeIn 0.4s ease;
+    }
+    .ppt-intro-overlay.active {
+      display: flex;
+    }
+    .ppt-intro-top {
+      position: absolute;
+      top: 30px;
+      left: 50px;
+      right: 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10007;
+    }
+    .intro-badge {
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      color: #d8a867;
+      font-weight: 700;
+    }
+    .intro-skip-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(216, 168, 103, 0.6);
+      color: #f8dfa6;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      padding: 8px 18px;
+      border-radius: 30px;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s;
+    }
+    .intro-skip-btn:hover {
+      background: #d8a867;
+      color: #000;
+    }
+    .ppt-intro-videobox {
+      width: 90vw;
+      max-width: 1350px;
+      height: 75vh;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .ppt-intro-videobox video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
     .ppt-topbar {
       display: flex;
       justify-content: space-between;
@@ -404,7 +472,6 @@
       color: #d8a867;
     }
 
-    /* 다이어그램 및 시각적 도형 스타일 */
     .slide-grid-2col {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -444,7 +511,6 @@
       border: 1px solid rgba(0, 209, 255, 0.3);
     }
 
-    /* 4단계 카드 그리드 */
     .slide-4grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -484,7 +550,6 @@
       line-height: 1.6;
     }
 
-    /* 1:1 캐릭터 쇼케이스 */
     .slide-char-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -526,7 +591,6 @@
       line-height: 1.55;
     }
 
-    /* 4막 플로우차트 */
     .slide-flow-container {
       display: flex;
       gap: 12px;
@@ -589,7 +653,6 @@
       line-height: 1.6;
     }
 
-    /* 공정 3단계 그리드 (Presentation 2 전용) */
     .craft-step-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -617,7 +680,6 @@
       margin-bottom: 8px;
     }
 
-    /* PPT 하단 바 */
     .ppt-bottombar {
       display: flex;
       justify-content: space-between;
@@ -653,7 +715,6 @@
       font-weight: 600;
     }
 
-    /* 섹션 공통 스타일 */
     .section-title {
       font-size: 2rem;
       font-weight: 700;
@@ -751,7 +812,6 @@
       word-break: keep-all;
     }
 
-    /* 4막 시놉시스 타임라인 */
     .synopsis-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -988,15 +1048,14 @@
 </head>
 <body>
 
-  <!-- 상단 네비게이션 헤더 (Presentation 1 & 2 나란히 배치) -->
+  <!-- 상단 네비게이션 헤더 -->
   <header>
     <div class="logo">IT-SORI</div>
     <nav>
       <ul>
         <li><a href="javascript:void(0)" onclick="openMovie()" class="nav-movie">Movie</a></li>
-        <!-- PPT 1 : AI 제작 파이프라인 & 총괄 기획 -->
         <li><a href="javascript:void(0)" onclick="openPPT(1)" class="nav-ppt-1">Presentation 1</a></li>
-        <!-- PPT 2 : [신규] 국가무형유산 악기장 고흥곤 심층전 -->
+        <!-- Presentation 2: 15초 인트로 영상 재생 후 슬라이드 시작 -->
         <li><a href="javascript:void(0)" onclick="openPPT(2)" class="nav-ppt-2">Presentation 2</a></li>
         <li><a href="#story">Story</a></li>
         <li><a href="#works">Works</a></li>
@@ -1013,6 +1072,22 @@
 
   <!-- ================= PRESENTATION MODAL ================= -->
   <div id="pptModal" class="ppt-modal">
+    <!-- [신규] 15초 인트로 비디오 오버레이 -->
+    <div id="pptIntroOverlay" class="ppt-intro-overlay">
+      <div class="ppt-intro-top">
+        <div class="intro-badge">PROLOGUE · 15S CINEMATIC INTRO</div>
+        <button class="intro-skip-btn" onclick="finishIntroVideo()">SKIP ➔ 발표 시작</button>
+      </div>
+      <div class="ppt-intro-videobox">
+        <video id="pptIntroVideo" playsinline>
+          <!-- 구글 옴니로 제작하신 15초 영상을 intro15s.mp4 로 올리시면 바로 재생됩니다 -->
+          <source src="intro15s.mp4" type="video/mp4" />
+          <source src="video.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+
+    <!-- 일반 발표 상단 바 -->
     <div class="ppt-topbar">
       <div class="ppt-badge" id="pptBadge">K-CONTENT AI FILM PROJECT · SLIDE DECK</div>
       <button class="modal-close-btn" onclick="closePPT()" aria-label="Close">✕</button>
@@ -1033,7 +1108,7 @@
     </div>
   </div>
 
-  <!-- ================= MOVIE 전체화면 시네마 모달 ================= -->
+  <!-- ================= MOVIE 모달 ================= -->
   <div id="movieModal" class="movie-modal">
     <div class="modal-header">
       <div class="modal-title">IT-SORI : Teaser Film</div>
@@ -1050,7 +1125,7 @@
     </div>
   </div>
 
-  <!-- ================= POSTER 라이트박스 모달 ================= -->
+  <!-- ================= POSTER 모달 ================= -->
   <div id="posterModal" class="poster-modal" onclick="closePosterOnBackdrop(event)">
     <div class="poster-modal-header">
       <div class="modal-title">IT-SORI : Official Poster</div>
@@ -1093,7 +1168,6 @@
     </div>
 
     <div class="character-grid">
-      <!-- 1. 동이 (작은 나무) -->
       <div class="character-card">
         <div class="character-img-wrap">
           <img src="dongi.png" alt="동이 (오동나무)" onerror="this.src='poster.png'" />
@@ -1107,7 +1181,6 @@
         </div>
       </div>
 
-      <!-- 2. 달박 (큰 나무) -->
       <div class="character-card">
         <div class="character-img-wrap">
           <img src="dalbak.png" alt="달박 (박달나무)" onerror="this.src='poster.png'" />
@@ -1121,7 +1194,6 @@
         </div>
       </div>
 
-      <!-- 3. 악기장 (고흥곤 장인) -->
       <div class="character-card">
         <div class="character-img-wrap">
           <img src="artisan.png" alt="악기장 고흥곤" onerror="this.src='poster.png'" />
@@ -1555,7 +1627,7 @@
     ];
 
     /* =======================================================
-       PRESENTATION 2 : [신규 심층전] 악기장 고흥곤 선생과 현악기의 미학
+       PRESENTATION 2 : [심층전] 악기장 고흥곤 선생과 현악기의 미학
        ======================================================= */
     const slides2 = [
       {
@@ -1812,13 +1884,16 @@
       }
     ];
 
-    /* 슬라이드 뷰어 제어 로직 */
+    /* 슬라이드 뷰어 및 15초 인트로 제어 로직 */
     let currentDeck = 1;
     let currentSlide = 0;
     const pptModal = document.getElementById('pptModal');
     const pptCard = document.getElementById('pptCard');
     const pptCounter = document.getElementById('pptCounter');
     const pptBadge = document.getElementById('pptBadge');
+
+    const pptIntroOverlay = document.getElementById('pptIntroOverlay');
+    const pptIntroVideo = document.getElementById('pptIntroVideo');
 
     function getActiveDeck() {
       return currentDeck === 1 ? slides1 : slides2;
@@ -1840,17 +1915,47 @@
         : "PRESENTATION 2 · 국가무형유산 악기장 고흥곤 심층전";
     }
 
+    // PPT 열기
     function openPPT(deckNum) {
       currentDeck = deckNum;
       currentSlide = 0;
       pptModal.classList.add('active');
       document.body.style.overflow = 'hidden';
+
+      if (deckNum === 2) {
+        // [Presentation 2 전용] 15초 인트로 영상 먼저 재생
+        pptIntroOverlay.classList.add('active');
+        pptIntroVideo.currentTime = 0;
+        pptIntroVideo.muted = false; // 소리 켜진 상태로 시작
+        pptIntroVideo.play().catch(() => {
+          pptIntroVideo.muted = true;
+          pptIntroVideo.play();
+        });
+
+        // 15초 영상이 끝나면 자동으로 슬라이드로 전환
+        pptIntroVideo.onended = () => {
+          finishIntroVideo();
+        };
+      } else {
+        // Presentation 1은 인트로 없이 바로 1번 슬라이드로 시작
+        pptIntroOverlay.classList.remove('active');
+        renderSlide();
+      }
+    }
+
+    // 15초 인트로 영상 종료 후 슬라이드로 부드럽게 전환
+    function finishIntroVideo() {
+      pptIntroVideo.pause();
+      pptIntroOverlay.classList.remove('active');
       renderSlide();
     }
 
+    // PPT 닫기
     function closePPT() {
       pptModal.classList.remove('active');
       document.body.style.overflow = 'auto';
+      pptIntroVideo.pause();
+      pptIntroOverlay.classList.remove('active');
     }
 
     function nextSlide() {
@@ -1917,9 +2022,14 @@
     /* 키보드 단축키 */
     document.addEventListener('keydown', (e) => {
       if (pptModal.classList.contains('active')) {
-        if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
-        if (e.key === 'ArrowLeft') prevSlide();
-        if (e.key === 'Escape') closePPT();
+        // 인트로가 재생 중일 때 ESC 또는 스페이스를 누르면 바로 슬라이드로 스킵
+        if (pptIntroOverlay.classList.contains('active')) {
+          if (e.key === 'Escape' || e.key === ' ' || e.key === 'ArrowRight') finishIntroVideo();
+        } else {
+          if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+          if (e.key === 'ArrowLeft') prevSlide();
+          if (e.key === 'Escape') closePPT();
+        }
       } else {
         if (e.key === 'Escape') {
           if (movieModal.classList.contains('active')) closeMovie();
